@@ -1,8 +1,141 @@
-import React from 'react'
+import React, { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import axios from 'axios'
+
+
+
+
 
 const SignIn = () => {
+
+  //initialise hooks
+
+
+
+  const[email,setEmail]=useState("")
+  const[password,setPassword]=useState("")
+
+//inititalise other hooks for loading, succces and error
+
+
+    const[loading,setLoading]=useState("")
+    const[success,setSuccess]=useState("")
+    const[error,setError]=useState("")
+    
+    //hook used to redirect a user
+    const navigate=useNavigate();
+
+//function to send data to database
+
+  const submit =async (e)=> {
+
+    e.preventDefault()
+    setLoading("Please wait......")
+    // setSuccess("")
+    // setError(error)
+
+
+  try{
+  
+  const data =new FormData()
+
+  data.append("email",email)
+  data.append("password",password)
+   
+  const response=await axios.post("https://isaacndirangu.alwaysdata.net/api/signin",data)
+
+    // setSuccess(response.data.message)
+    setLoading("") // after successful posting, clear the loading message
+    setEmail("")
+    setPassword("")
+
+    if (response.data.user){
+      //if user is found,store user details in localstorage
+
+      localStorage.setItem("user",JSON.stringify(response.data.user)); //saves user to the chrome
+
+      setSuccess(response.data.message);
+
+      //redirect to /getproducts component
+
+      setTimeout(() => {
+        navigate("/")
+        
+      },2000);
+
+    }
+
+
+    else{
+        //user Not Found,Show Error message
+
+        setError(response.data.message)
+
+
+    }
+
+
+}
+catch (error) {
+
+  setLoading("");
+  setError(error.data.message);
+
+}
+  }
+
+
   return (
-    <div  className='display-5'>Welcome to my Sign In components</div>
+    <div className='row justify-content-center mt-3'>
+
+      <div className='card shadow col-md-6'>
+
+        <h1>Sign In</h1>
+
+        <p className='text-warning'>{loading}</p>
+        <p className='text-danger'>{error} </p>
+        <p className='text-success'>{success}</p>
+
+      
+
+        <form action="" onSubmit={submit}>
+
+        <input type="email" placeholder='Email' className='form-control' required value={email} onChange={(e)=>setEmail (e.target.value) }/>
+
+        <br /><br />
+
+        <input type="password" placeholder='Password' className='form-control' required value={password} onChange={(e)=>setPassword (e.target.value)} />
+        <br />
+        <br />
+
+        <input type="Submit" value="Sign In" className='w-100 form-control bg-info' />
+
+            <p>Don't have an account? <Link to="/SignUp">Sign Up</Link></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </form>
+
+
+
+
+
+
+
+
+      </div>
+
+    </div>
   )
 }
 

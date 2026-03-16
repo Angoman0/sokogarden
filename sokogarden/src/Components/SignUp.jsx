@@ -55,6 +55,12 @@ const SignUp = () => {
       setLoading("")
       setSuccess(response.data.message)
 
+      setEmail("")
+      setUsername("")
+      setPhone("")
+      setPassword("")
+      
+
 
         
       } catch (error) {
