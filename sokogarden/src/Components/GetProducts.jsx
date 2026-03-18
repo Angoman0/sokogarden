@@ -1,13 +1,16 @@
 import React, { use } from 'react'
 import { useState, useEffect } from 'react'
 import axios from 'axios'
-
+import { useNavigate } from 'react-router-dom'
 
 const GetProducts = () => {
 
   const[loading,setLoading]=useState("")
   const[error,setError]=useState("")
   const[products,setProducts]=useState([])
+
+
+  const navigate=useNavigate()
 
   const image_url="https://isaacndirangu.alwaysdata.net/static/images/"
 
@@ -51,15 +54,15 @@ const GetProducts = () => {
 
         <div  className='col-md-3 justify-content-center'>
 
-          <div  className='card shadow  mb-3'>
+          <div  className='card shadow  mb-3 '>
 
-            <img src={image_url + product.product_photo} alt="cake" className='product_img mt-4 '/>
+            <img src={image_url + product.product_photo} alt="cake" className='product_img mt-4 w-100 h-100 '/>
 
             <div  className='card-body'>
               <h5 className='text-success'>{product.product_name}</h5>
-              <p  className='text-secondary'>{product.product_description}</p>
-              <p  className=''>{product.product_cost}</p>
-              <input type="button" className='btn btn-success w-100'value="make payment"/>
+              <p  className='text-secondary'>{product.product_description.substring(0,60)}</p>
+              <p  className='text-info'>{product.product_cost}</p>
+              <input type="button" className='btn btn-success w-100'value="Purchase Now" onClick={()=>navigate("/mpesa",{state:{product}})}/>
             </div>
 
           </div>
